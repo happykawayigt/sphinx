@@ -327,6 +327,26 @@ def test_domain_py_find_obj(app):
         )
     ]
 
+    assert find_obj('object', None, 'sum', 'deco', searchmode=1) == [
+        (
+            'object.sum',
+            ('module', 'object.sum', 'function', False),
+        )
+    ]
+    assert find_obj('object', None, 'test', 'const', searchmode=1) == [
+        (
+            'object.test',
+            ('module', 'object.test', 'data', False),
+        )
+    ]
+
+
+def test_python_role_object_types(app):
+    domain = app.env.domains.python_domain
+
+    assert domain.objtypes_for_role('deco') == ['function', 'method']
+    assert domain.objtypes_for_role('const') == ['data']
+
 
 @pytest.mark.sphinx('html', testroot='root')
 def test_get_full_qualified_name() -> None:
