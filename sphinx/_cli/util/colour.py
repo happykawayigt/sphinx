@@ -52,6 +52,10 @@ def enable_colour() -> None:
     _COLOURING_DISABLED = False
 
 
+def colouring_enabled() -> bool:
+    return not _COLOURING_DISABLED and terminal_supports_colour()
+
+
 def colourise(colour_name: str, text: str, /) -> str:
     if _COLOURING_DISABLED:
         return text
@@ -61,6 +65,7 @@ def colourise(colour_name: str, text: str, /) -> str:
         'terminal_supports_colour',
         'disable_colour',
         'enable_colour',
+        'colouring_enabled',
         'colourise',
     }:
         msg = f'Invalid colour name: {colour_name!r}'
